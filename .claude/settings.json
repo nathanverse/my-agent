@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh workflow run deploy-backend.yml:*)",
+      "Bash(gh workflow run migrate-db.yml:*)",
+      "Bash(gh workflow run notify-owner.yml:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh run watch:*)",
+      "Bash(bash .claude/skills/deploy/wait-for-approval.sh:*)"
+    ],
+    "ask": [
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(gh api:*)"
+    ],
+    "deny": [
+      "Bash(git push origin main:*)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push origin api-v*:*)",
+      "Bash(git push origin --tags:*)",
+      "Bash(git tag api-v*:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr review --approve:*)",
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(gh api *pending_deployments*)",
+      "Bash(gh api *environments*)",
+      "Bash(gh secret set:*)",
+      "Bash(gh secret delete:*)",
+      "Bash(sops -d:*)",
+      "Bash(sops --decrypt:*)",
+      "Bash(sops decrypt:*)",
+      "Bash(bash backend/deploy/owner-secrets.sh:*)",
+      "Bash(./backend/deploy/owner-secrets.sh:*)",
+      "Read(~/.config/sops/**)",
+      "Read(~/.ssh/**)"
+    ]
+  }
+}
