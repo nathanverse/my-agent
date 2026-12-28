@@ -7,7 +7,21 @@
       "Bash(gh run list:*)",
       "Bash(gh run view:*)",
       "Bash(gh run watch:*)",
-      "Bash(bash .claude/skills/deploy/wait-for-approval.sh:*)"
+      "Bash(bash .claude/skills/deploy/wait-for-approval.sh:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git ls-tree:*)",
+      "Bash(git fetch origin main)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push -u origin feat/*)",
+      "Bash(git push -u origin claude/*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr checks:*)"
     ],
     "ask": [
       "Bash(ssh:*)",
@@ -35,7 +49,13 @@
       "Bash(bash backend/deploy/owner-secrets.sh:*)",
       "Bash(./backend/deploy/owner-secrets.sh:*)",
       "Read(~/.config/sops/**)",
-      "Read(~/.ssh/**)"
+      "Read(~/.ssh/**)",
+      "Bash(git push -u origin main:*)",
+      "Bash(git push origin refs/heads/main:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(gh api *repos/*/merges*)",
+      "Bash(gh api *auto_merge*)",
+      "Bash(gh api *APPROVE*)"
     ]
   }
 }
