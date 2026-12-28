@@ -6,6 +6,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -80,6 +81,21 @@ func routes(conn *sql.DB) http.Handler {
 	})
 	mux.HandleFunc("GET /version", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(version))
+	})
+	// Temporary: proves that a release, the migration and database writes work.
+	mux.HandleFunc("GET /hello", func(w http.ResponseWriter, r *http.Request) {
+		var visits int
+		err := conn.QueryRowContext(r.Context(), `
+			INSERT INTO app_meta (key, value) VALUES ('hello_visits', '1')
+			ON CONFLICT (key) DO UPDATE SET value = CAST(value AS INTEGER) + 1
+			RETURNING CAST(value AS INTEGER)`).Scan(&visits)
+		if err != nil {
+			log.Printf("hello: %v", err)
+			http.Error(w, "database unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"message": "hello from my-agent", "visits": visits})
 	})
 	return mux
 }
