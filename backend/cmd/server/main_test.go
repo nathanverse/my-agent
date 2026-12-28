@@ -10,7 +10,7 @@ import (
 	"github.com/nathanverse/my-agent/backend/db"
 )
 
-func TestHealthzAndVersion(t *testing.T) {
+func TestRoutes(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "test.db")
 	fsys, err := db.Migrations()
 	if err != nil {
@@ -30,6 +30,17 @@ func TestHealthzAndVersion(t *testing.T) {
 		h.ServeHTTP(rec, httptest.NewRequest("GET", url, nil))
 		if rec.Code != http.StatusOK || rec.Body.String() != want {
 			t.Errorf("%s: %d %q, want 200 %q", url, rec.Code, rec.Body, want)
+		}
+	}
+
+	for _, want := range []string{
+		`{"message":"hello from my-agent","visits":1}` + "\n",
+		`{"message":"hello from my-agent","visits":2}` + "\n",
+	} {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest("GET", "/hello", nil))
+		if rec.Code != http.StatusOK || rec.Body.String() != want {
+			t.Errorf("/hello: %d %q, want 200 %q", rec.Code, rec.Body, want)
 		}
 	}
 
